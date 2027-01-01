@@ -19,7 +19,7 @@ A lightweight edition that provides the essential networking features required f
 - Built-in data validation
 - Basic rate limiting
 
-[[01-introduction|View AmeByte Lite Documentation]]
+[View AmeByte Lite Documentation](docs/lite/01-introduction.md)
 
 ### AmeByte Pro
 
@@ -32,7 +32,7 @@ Further details will be announced when AmeByte Pro become available.
 ### Documentation
 
 Visit the documentation to learn how to install, configure, and use **AmeByte.**
-- [[01-introduction|AmeByte Lite Documentation]]
+- [AmeByte Lite Documentation](docs/lite/01-introduction.md)
 - AmeByte Pro Documentation - Coming soon.
 
 ### Development
