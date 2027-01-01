@@ -6,7 +6,7 @@ AmeByte is a networking library for Roblox, designed to provide a structured and
 
 Developed by **Thyst**, AmeByte focuses on flexibility, reliability, and ease of integration.
 
-### Editions
+## Editions
 
 AmeByte is planned to be available in multiple editions, each designed for different development needs.
 
@@ -25,26 +25,26 @@ A lightweight edition that provides the essential networking features required f
 
 An advanced edition designed to provide additional networking tools and features for more demanding projects.
 
-Further details will be announced when AmeByte Pro become available.
+Further details will be announced when AmeByte Pro becomes available.
 
 **Documentation coming soon.**
 
-### Documentation
+## Documentation
 
 Visit the documentation to learn how to install, configure, and use **AmeByte.**
 - [AmeByte Lite Documentation](docs/lite/01-introduction.md)
 - AmeByte Pro Documentation - Coming soon.
 
-### Development
+## Development
 
 AmeByte is developed and maintained by **Thyst**.
 
 For questions, feedback, or support, please refer to the appropriate contact channels provided by Thyst.
 
-### License
+## License
 
 AmeByte and its documentation are protected by copyright.
 
-All right are reserved unless explicitly stated otherwise. See the LICENSE file for more information.
+All rights are reserved unless explicitly stated otherwise. See the LICENSE file for more information.
 
 Developed by **Thyst**
