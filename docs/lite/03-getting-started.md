@@ -1,5 +1,5 @@
 ### 3.1 Overview
-AmeByte Lite is a networking library for Roblox that allows the server and clients to communicate by sending and receiving structured data though packets.
+AmeByte Lite is a networking library for Roblox that allows the server and clients to communicate by sending and receiving structured data through packets.
 
 Instead of manually handling RemoteEvents and data structures, AmeByte Lite provides a packet-based system that helps organize network communication.
 
@@ -30,7 +30,7 @@ ByteNet.definepacket(name, schema, reliable, rateLimit)
 | Argument    | Type    | Description                                                                 |
 | ----------- | ------- | --------------------------------------------------------------------------- |
 | `name`      | string  | The unique name used to identify the packet.                                |
-| `shema`     | table   | Defines the structure and datatypes of the packet data.                     |
+| `schema`    | table   | Defines the structure and datatypes of the packet data.                     |
 | `reliable`  | boolean | Determines whether the packet uses reliable or unreliable communication.    |
 | `rateLimit` | table?  | Optional configuration for limiting incoming packet requests on the server. |
 **Rate Limit Configuration**:
@@ -41,7 +41,7 @@ The `rateLimit` argument accepts a table with the following properties:
 | `capacity`   | integer | The maximum number of requests the Token Bucket can hold. |
 | `refillRate` | integer | The number of tokens replenished per second.              |
 Both properties must be positive integers.
-If `rateLimit` is omitted, no rate limiting applied to the packet.
+If `rateLimit` is omitted, no rate limiting is applied to the packet.
 #### 3.2.2 Defining Your First Packet
 
 To create your first packet, use `ByteNet.definepacket()` inside a ModuleScript.
@@ -129,7 +129,7 @@ For example:
 ```
 Each field name must be a non-empty string and must not contain only whitespace.
 
-A Schema can also contain nested table, allowing you to organize related fields into nested structures.
+A Schema can also contain nested tables, allowing you to organize related fields into nested structures.
 
 For example:
 ```lua
@@ -160,7 +160,7 @@ For example:
 	IsAlive = "bool",
 }
 ```
-The supported Datatypes included AmeByte Lite are:
+The supported Datatypes included in AmeByte Lite are:
 
 | **Datatype** | **Description**              |
 | ------------ | ---------------------------- |
@@ -181,7 +181,7 @@ Each Datatype Module must provide the following members:
 - `size` - Specifies the fixed size of the Datatype in bytes.
 #### 3.3.3 Schema Validation
 
-AmeByte Lite validates the Schema when `definepacket()` is called
+AmeByte Lite validates the Schema when `definepacket()` is called.
 
 The following rules must be satisfied:
 
@@ -191,14 +191,14 @@ The following rules must be satisfied:
 - Field names cannot contain only whitespace.
 - Field names must be unique within the same Schema.
 
-Field name is uniqueness is case-insensitive. For example, `Health` and `health` are considered duplicates within the same Schema.
+Field name uniqueness is case-insensitive. For example, `Health` and `health` are considered duplicates within the same Schema.
 
 However, the same field name can be used in different levels of a Nested Schema.
 
 **Datatype Requirements**
 Every field must reference a registered Datatype or contain another valid Schema.
 
-Unknow Datatypes and invalid Datatype Module will cause validation to fail.
+Unknown Datatypes and invalid Datatype Modules will cause validation to fail.
 
 **Nested Schema Requirements**
 - Nested Schemas cannot be empty.
