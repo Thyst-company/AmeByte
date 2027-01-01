@@ -16,7 +16,7 @@ Open Roblox Studio and navigate to `ReplicatedStorage`.
 Create a new Folder named `Packet`.
 
 **Step 2 - Add the AmeByte Lite Files**
-Place all AmeByte Lite files inside Packet folder.
+Place all AmeByte Lite files inside the Packet folder.
 Make sure that the folder structure matches the following:
 
 ```structure
@@ -42,7 +42,7 @@ ReplicatedStorage
 **Step 3 - Verify the Installation**
 Make sure all files are placed in the correct locations and that their names match the folder structure shown above.
 
-**Note:** Do not rename the `Datatypes` or `Ratelimiter` folder, as AmeByte Lite uses these name to locate its dependencies.
+**Note:** Do not rename the `Datatypes` or `Ratelimiter` folder, as AmeByte Lite uses these names to locate its dependencies.
 
 ### 2.3 Roblox Model Installation
 
@@ -78,7 +78,7 @@ AmeByte Lite consists of several modules and folders, each serving a specific pu
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Packet      | Main folder containing all AmeByte Lite modules.                                                                                                  |
 | Datatypes   | Contains the built-in datatype modules used by AmeByte Lite to validate packet data and handle serialization and deserialization through buffers. |
-| Ratelimiter | Contains modules used to manage packet rate limiting                                                                                              |
+| Ratelimiter | Contains modules used to manage packet rate limiting.                                                                                             |
 | TokenBucket | Implements the Token Bucket algorithm used by ByteNet to limit incoming packet requests.                                                          |
 | ByteNet     | Core module responsible for packet registration, serialization, deserialization, and network communication.                                       |
 | Packets     | Example module containing predefined packet registrations.                                                                                        |
@@ -96,6 +96,7 @@ AmeByte Lite provides two functions for this process:
 | ------------------ | ---------------------------------------------------------------------------------------------------- |
 | `ByteNet.init()`   | Initializes AmeByte Lite, creates or retrieves RemoteEvents, and loads all datatype modules.         |
 | `ByteNet.attach()` | Connects the RemoteEvents to the packet handlers, allowing AmeByte Lite to receive incoming packets. |
+
 **Important:**
 - Both functions must be called at least once on the server and each client.
 - `init()` must be called before registering packets.
@@ -113,11 +114,11 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local folder = ReplicatedStorage:WaitForChild("Packet")
 local ByteNet = require(folder.ByteNet)
 
---Initialize and register packets
+-- Initialize and register packets
 ByteNet.init()
 local Packets = require(folder.Packets)
 
---Start receiving packets
+-- Start receiving packets
 ByteNet.attach()
 ```
 The server must initialize AmeByte Lite and register all packet definitions before attaching the networking system.
@@ -191,9 +192,8 @@ Make sure that both environments use the same:
 
 Mismatched packet definitions may prevent packets from being processed correctly.
 #### 2.6.3 Registration Timing
- 
-All packet definitions should be registered on both the server and client before communication begins.
 
+All packet definitions should be registered on both the server and client before communication begins.
 Avoid adding or changing packet definitions after the networking system has started receiving packets, as this may cause the server and client to have mismatched packet registrations.
 
 We recommend registering all packets during the initial setup of your game.
